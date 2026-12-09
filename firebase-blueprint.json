@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated teacher profile record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "A class/section taught by the teacher",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "gradeLevel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "scheduleSummary": { "type": "string", "maxLength": 160 },
+        "accentColor": { "type": "string", "enum": ["blue", "emerald", "amber", "slate"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "name", "subject", "gradeLevel", "academicYear", "accentColor", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "A student belonging to a teacher's class",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentNumber": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "guardianNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "classId", "studentNumber", "fullName", "createdAt", "updatedAt"]
+    },
+    "AnnualPlanItem": {
+      "title": "AnnualPlanItem",
+      "description": "Weekly annual curriculum plan entry with lesson content",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "weekNumber": { "type": "integer" },
+        "startDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "endDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "unitTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "topicTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "objectives": { "type": "string", "maxLength": 1500 },
+        "teacherContent": { "type": "string", "maxLength": 15000 },
+        "aiNotes": { "type": "string", "maxLength": 15000 },
+        "activeContentSource": { "type": "string", "enum": ["ai", "teacher"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "classId", "weekNumber", "startDate", "endDate", "unitTitle", "topicTitle", "activeContentSource", "createdAt", "updatedAt"]
+    },
+    "StudentNote": {
+      "title": "StudentNote",
+      "description": "In-class observation note or score for a student",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planId": { "type": "string", "maxLength": 128 },
+        "topicTitle": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["katilim", "sinav", "performans", "odev", "gozlem"] },
+        "score": { "type": "number" },
+        "sentiment": { "type": "string", "enum": ["positive", "neutral", "attention"] },
+        "noteText": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "recordedDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "studentId", "classId", "category", "score", "sentiment", "noteText", "recordedDate", "createdAt", "updatedAt"]
+    },
+    "LiveSession": {
+      "title": "LiveSession",
+      "description": "Live classroom activity joined via 6-char code or QR code",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "sessionCode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[A-Z0-9]{6}$" },
+        "topicTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "activityType": { "type": "string", "enum": ["question", "poll", "checkin"] },
+        "promptText": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "lessonContent": { "type": "string", "maxLength": 12000 },
+        "options": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "ended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "classId", "className", "sessionCode", "topicTitle", "activityType", "promptText", "options", "status", "createdAt", "updatedAt"]
+    },
+    "LiveResponse": {
+      "title": "LiveResponse",
+      "description": "Student response submitted to a live session",
+      "type": "object",
+      "properties": {
+        "sessionCode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[A-Z0-9]{6}$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "studentNumber": { "type": "string", "maxLength": 20 },
+        "answerText": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "understanding": { "type": "string", "enum": ["understood", "question", "needs_help"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionCode", "studentName", "answerText", "understanding", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Teacher user profiles (private to owner)"
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/Classroom" },
+      "description": "Classrooms owned by teachers"
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Students enrolled in classrooms"
+    },
+    "/annualPlans/{planId}": {
+      "schema": { "$ref": "#/entities/AnnualPlanItem" },
+      "description": "Weekly annual plan items and lesson notes"
+    },
+    "/studentNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudentNote" },
+      "description": "Teacher notes and scores for students"
+    },
+    "/liveSessions/{sessionCode}": {
+      "schema": { "$ref": "#/entities/LiveSession" },
+      "description": "Live classroom QR/code sessions"
+    },
+    "/liveSessions/{sessionCode}/responses/{responseId}": {
+      "schema": { "$ref": "#/entities/LiveResponse" },
+      "description": "Student responses inside a live classroom session"
+    }
+  }
+}

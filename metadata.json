@@ -1,0 +1,8 @@
+{
+  "name": "Remix DersPusula",
+  "description": "Yıllık planlar, günlük ders konuları, öğrenci başarı grafikleri ve karekodlu canlı ders etkinlikleri için modern öğretmen çalışma alanı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

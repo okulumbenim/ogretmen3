@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>DersPusula — Yıllık Plan, Öğrenci Takibi ve Canlı Ders</title>
+    <meta name="description" content="Yıllık planlar, günlük ders konuları, öğrenci başarı grafikleri ve karekodlu canlı ders etkinlikleri için modern öğretmen çalışma alanı." />
+    <meta property="og:title" content="DersPusula — Yıllık Plan, Öğrenci Takibi ve Canlı Ders" />
+    <meta property="og:description" content="Yıllık planlar, günlük ders konuları, öğrenci başarı grafikleri ve karekodlu canlı ders etkinlikleri için modern öğretmen çalışma alanı." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        setTimeout(function () {
+          if (window.__DERSPUSULA_BOOTED__) return;
+          var root = document.getElementById('root');
+          if (root && root.children.length > 0) return;
+          var hasRawSrc = !!document.querySelector('script[src="/src/main.tsx"]');
+          if (!hasRawSrc) return;
+          var target = './docs/index.html' + (window.location.hash || '');
+          fetch('./docs/index.html', { method: 'HEAD' })
+            .then(function (res) {
+              if (res.ok) {
+                window.location.replace(target);
+              }
+            })
+            .catch(function () {});
+        }, 900);
+      })();
+    </script>
+  </body>
+</html>
